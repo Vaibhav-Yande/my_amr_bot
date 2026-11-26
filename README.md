@@ -3,7 +3,8 @@
 A differential-drive Autonomous Mobile Robot (AMR) simulation built in ROS 2 Jazzy Jalisco and Gazebo Harmonic on Ubuntu 24.04. Features custom URDF/Xacro modeling, 2D GPU LiDAR, SLAM mapping (slam_toolbox), and multi-room autonomous navigation (Nav2) inside a 5-room house environment.
 
 ## Demo Video
-(Upload your recorded .mp4 video here using GitHub's web editor)
+## Demo Video
+[Watch the full ROS 2 Jazzy AMR & Nav2 Demo Video on LinkedIn](PASTE_YOUR_LINKEDIN_POST_URL_HERE)
 
 ## Quick Start
 1. Launch Gazebo simulation:
