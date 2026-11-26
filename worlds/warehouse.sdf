@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="complex_house">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Floor -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        <material><ambient>0.75 0.72 0.68 1</ambient><diffuse>0.75 0.72 0.68 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ================= OUTER PERIMETER (16m x 14m) ================= -->
+    <model name="house_north"><static>true</static><pose>0 7 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.2 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.2 1.2</size></box></geometry><material><ambient>0.88 0.88 0.85 1</ambient><diffuse>0.88 0.88 0.85 1</diffuse></material></visual></link></model>
+    <model name="house_south"><static>true</static><pose>0 -7 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.2 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.2 1.2</size></box></geometry><material><ambient>0.88 0.88 0.85 1</ambient><diffuse>0.88 0.88 0.85 1</diffuse></material></visual></link></model>
+    <model name="house_east"><static>true</static><pose>8 0 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 14.0 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 14.0 1.2</size></box></geometry><material><ambient>0.88 0.88 0.85 1</ambient><diffuse>0.88 0.88 0.85 1</diffuse></material></visual></link></model>
+    <model name="house_west"><static>true</static><pose>-8 0 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 14.0 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 14.0 1.2</size></box></geometry><material><ambient>0.88 0.88 0.85 1</ambient><diffuse>0.88 0.88 0.85 1</diffuse></material></visual></link></model>
+
+    <!-- ================= INTERIOR ROOM WALLS & HALLWAY ================= -->
+    <!-- West Wing Wall (x = -2.2) with 1.8m doorways into Master Bedroom (y=3.5) and Study (y=-3.5) -->
+    <model name="w_west_1"><static>true</static><pose>-2.2 5.7 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 2.6 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 2.6 1.2</size></box></geometry></visual></link></model>
+    <model name="w_west_2"><static>true</static><pose>-2.2 0.0 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 5.2 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 5.2 1.2</size></box></geometry></visual></link></model>
+    <model name="w_west_3"><static>true</static><pose>-2.2 -5.7 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 2.6 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 2.6 1.2</size></box></geometry></visual></link></model>
+
+    <!-- Divider between Master Bedroom (NW) & Study (SW) at y = 0.5 -->
+    <model name="w_west_mid"><static>true</static><pose>-5.1 0.5 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>5.8 0.2 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>5.8 0.2 1.2</size></box></geometry></visual></link></model>
+
+    <!-- East Wing Wall (x = 2.4) with 1.8m doorways into Kitchen (y=4.2) and Dining/Garage (y=-2.5) -->
+    <model name="w_east_1"><static>true</static><pose>2.4 6.05 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 1.9 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 1.9 1.2</size></box></geometry></visual></link></model>
+    <model name="w_east_2"><static>true</static><pose>2.4 0.85 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 4.9 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 4.9 1.2</size></box></geometry></visual></link></model>
+    <model name="w_east_3"><static>true</static><pose>2.4 -5.2 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.2 3.6 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 3.6 1.2</size></box></geometry></visual></link></model>
+
+    <!-- Divider between Kitchen (NE) & Dining Room (SE) at y = 0.0 -->
+    <model name="w_east_mid"><static>true</static><pose>5.2 0.0 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>5.6 0.2 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>5.6 0.2 1.2</size></box></geometry></visual></link></model>
+
+    <!-- ================= FURNITURE & COMPLEX HURDLES ================= -->
+    <!-- Master Bedroom (North-West) -->
+    <model name="king_bed"><static>true</static><pose>-6.2 4.8 0.3 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>2.4 2.0 0.6</size></box></geometry></collision><visual name="v"><geometry><box><size>2.4 2.0 0.6</size></box></geometry><material><ambient>0.2 0.35 0.7 1</ambient><diffuse>0.2 0.35 0.7 1</diffuse></material></visual></link></model>
+    <model name="wardrobe"><static>true</static><pose>-3.2 6.3 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.6 0.8 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>1.6 0.8 1.2</size></box></geometry><material><ambient>0.45 0.28 0.15 1</ambient><diffuse>0.45 0.28 0.15 1</diffuse></material></visual></link></model>
+    <model name="bedroom_chair"><static>true</static><pose>-6.5 1.8 0.35 0 0 0.5</pose><link name="l"><collision name="c"><geometry><cylinder><radius>0.45</radius><length>0.7</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.45</radius><length>0.7</length></cylinder></geometry><material><ambient>0.7 0.3 0.2 1</ambient><diffuse>0.7 0.3 0.2 1</diffuse></material></visual></link></model>
+
+    <!-- Study & Home Office (South-West) -->
+    <model name="l_desk_1"><static>true</static><pose>-6.6 -3.2 0.38 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.2 2.6 0.76</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 2.6 0.76</size></box></geometry><material><ambient>0.55 0.35 0.2 1</ambient><diffuse>0.55 0.35 0.2 1</diffuse></material></visual></link></model>
+    <model name="bookshelf_1"><static>true</static><pose>-4.8 -6.4 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>2.8 0.7 1.2</size></box></geometry></collision><visual name="v"><geometry><box><size>2.8 0.7 1.2</size></box></geometry><material><ambient>0.45 0.28 0.15 1</ambient><diffuse>0.45 0.28 0.15 1</diffuse></material></visual></link></model>
+    <model name="study_beanbag"><static>true</static><pose>-3.8 -2.2 0.3 0 0 0</pose><link name="l"><collision name="c"><geometry><cylinder><radius>0.5</radius><length>0.6</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.5</radius><length>0.6</length></cylinder></geometry><material><ambient>0.2 0.6 0.4 1</ambient><diffuse>0.2 0.6 0.4 1</diffuse></material></visual></link></model>
+
+    <!-- Central Living Room & Hallway (Robot spawns at 0,0 which is open!) -->
+    <model name="main_sofa"><static>true</static><pose>0.1 5.6 0.4 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>2.6 1.0 0.8</size></box></geometry></collision><visual name="v"><geometry><box><size>2.6 1.0 0.8</size></box></geometry><material><ambient>0.2 0.45 0.45 1</ambient><diffuse>0.2 0.45 0.45 1</diffuse></material></visual></link></model>
+    <model name="coffee_table"><static>true</static><pose>0.1 3.7 0.22 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.4 0.75 0.44</size></box></geometry></collision><visual name="v"><geometry><box><size>1.4 0.75 0.44</size></box></geometry><material><ambient>0.5 0.32 0.18 1</ambient><diffuse>0.5 0.32 0.18 1</diffuse></material></visual></link></model>
+    <model name="hall_pillar_1"><static>true</static><pose>-0.6 -2.4 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><cylinder><radius>0.35</radius><length>1.2</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.35</radius><length>1.2</length></cylinder></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual></link></model>
+    <model name="hall_pillar_2"><static>true</static><pose>0.8 -4.6 0.6 0 0 0</pose><link name="l"><collision name="c"><geometry><cylinder><radius>0.35</radius><length>1.2</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.35</radius><length>1.2</length></cylinder></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual></link></model>
+    <model name="shoe_rack"><static>true</static><pose>-1.5 -6.4 0.4 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.1 0.6 0.8</size></box></geometry></collision><visual name="v"><geometry><box><size>1.1 0.6 0.8</size></box></geometry><material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.6 0.4 0.2 1</diffuse></material></visual></link></model>
+
+    <!-- Kitchen (North-East) -->
+    <model name="kitchen_counter"><static>true</static><pose>7.3 3.5 0.45 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.0 5.5 0.9</size></box></geometry></collision><visual name="v"><geometry><box><size>1.0 5.5 0.9</size></box></geometry><material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material></visual></link></model>
+    <model name="kitchen_island"><static>true</static><pose>4.9 3.4 0.45 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.2 2.6 0.9</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 2.6 0.9</size></box></geometry><material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse></material></visual></link></model>
+
+    <!-- Dining & Storage Room (South-East) -->
+    <model name="dining_table"><static>true</static><pose>5.2 -3.2 0.38 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>2.2 1.3 0.76</size></box></geometry></collision><visual name="v"><geometry><box><size>2.2 1.3 0.76</size></box></geometry><material><ambient>0.55 0.35 0.2 1</ambient><diffuse>0.55 0.35 0.2 1</diffuse></material></visual></link></model>
+    <model name="plant_1"><static>true</static><pose>7.1 -6.1 0.45 0 0 0</pose><link name="l"><collision name="c"><geometry><cylinder><radius>0.45</radius><length>0.9</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.45</radius><length>0.9</length></cylinder></geometry><material><ambient>0.18 0.55 0.22 1</ambient><diffuse>0.18 0.55 0.22 1</diffuse></material></visual></link></model>
+    <model name="storage_box_1"><static>true</static><pose>3.6 -5.8 0.35 0 0 0.3</pose><link name="l"><collision name="c"><geometry><box><size>0.9 0.9 0.7</size></box></geometry></collision><visual name="v"><geometry><box><size>0.9 0.9 0.7</size></box></geometry><material><ambient>0.75 0.55 0.25 1</ambient><diffuse>0.75 0.55 0.25 1</diffuse></material></visual></link></model>
+
+  </world>
+</sdf>
