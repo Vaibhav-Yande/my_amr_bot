@@ -5,7 +5,7 @@ End-to-end simulation and autonomous navigation stack for a differential-drive A
 ---
 
 ## Demo Videos
-* **Part 1 -- Autonomous Frontier Exploration (SLAM Auto-Mapping):** *(Add your LinkedIn Video 1 link here)*
+* **Part 1 -- Autonomous Frontier Exploration (SLAM Auto-Mapping):** *[(Add your LinkedIn Video 1 link here)](https://lnkd.in/p/daRsxRhR)*
 * **Part 2 -- Multi-Room Path Planning & Dynamic Obstacle Avoidance:** *(Add your LinkedIn Video 2 link here)*
 
 ---
